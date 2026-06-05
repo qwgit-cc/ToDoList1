@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>待办事项管理</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>待办事项</h1>
+      <p class="subtitle">高效管理您的日常任务</p>
+    </header>
+
+    <div class="add-form">
+      <input 
+        type="text" 
+        id="taskInput" 
+        placeholder="添加新任务..." 
+        class="task-input"
+      >
+      <select id="prioritySelect" class="priority-select">
+        <option value="high">高优先级</option>
+        <option value="medium">中优先级</option>
+        <option value="low">低优先级</option>
+      </select>
+      <button id="addBtn" class="add-btn">添加</button>
+    </div>
+
+    <div class="filter-bar">
+      <select id="sortSelect" class="sort-select">
+        <option value="priority">按优先级排序</option>
+        <option value="time">按创建时间排序</option>
+        <option value="status">按状态排序</option>
+      </select>
+      <div class="status-filter">
+        <button id="allFilter" class="filter-btn active">全部</button>
+        <button id="activeFilter" class="filter-btn">待完成</button>
+        <button id="completedFilter" class="filter-btn">已完成</button>
+      </div>
+    </div>
+
+    <div id="todoList" class="todo-list">
+    </div>
+
+    <div id="emptyState" class="empty-state">
+      <div class="empty-icon">📝</div>
+      <p>还没有待办事项</p>
+      <p class="empty-hint">点击上方添加您的第一个任务</p>
+    </div>
+
+    <footer class="footer">
+      <span id="taskCount">0</span> 个任务待完成
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
